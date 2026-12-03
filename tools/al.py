@@ -18,6 +18,12 @@ from results import (EVALUATION_FILES, check_model, check_predictions, check_pre
 BATCHES = ("test", *ROUNDS)
 SLOT = "/*__DAY19_DATA__*/null"
 
+# PowerShell on Windows may expose cp1252 even though the CLI messages and
+# argparse help contain Vietnamese text. Keep command output readable there.
+for _stream in (sys.stdout, sys.stderr):
+    if hasattr(_stream, "reconfigure"):
+        _stream.reconfigure(encoding="utf-8")
+
 
 def batch_names(batch):
     if batch == "test":
